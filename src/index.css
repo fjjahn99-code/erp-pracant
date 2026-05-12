@@ -1,1 +1,190 @@
 @import "tailwindcss";
+
+/* ── FullCalendar overrides ─────────────────────────────────────────────────
+   Tailwind Preflight resets buttons, table borders and link colours which
+   breaks FullCalendar's default look. These rules restore them.
+   All !important is intentional – Preflight uses high specificity.
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* Toolbar layout */
+.fc-toolbar.fc-header-toolbar {
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  margin-bottom: 1rem !important;
+}
+
+.fc-toolbar-title {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: #111827 !important;
+}
+
+/* Base button reset */
+.fc-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 14px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 8px !important;
+  background-color: #ffffff !important;
+  color: #374151 !important;
+  cursor: pointer !important;
+  transition: background 0.15s, border-color 0.15s !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+.fc-button:hover:not(:disabled) {
+  background-color: #f3f4f6 !important;
+  border-color: #9ca3af !important;
+}
+
+.fc-button:focus {
+  outline: 2px solid #bfdbfe !important;
+  outline-offset: 1px !important;
+  box-shadow: none !important;
+}
+
+.fc-button:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+}
+
+/* Active / selected state */
+.fc-button-primary:not(:disabled):active,
+.fc-button-primary:not(:disabled).fc-button-active {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Button groups (month / week / day switcher) */
+.fc-button-group {
+  display: flex !important;
+}
+
+.fc-button-group .fc-button {
+  border-radius: 0 !important;
+}
+
+.fc-button-group .fc-button:first-child {
+  border-top-left-radius: 8px !important;
+  border-bottom-left-radius: 8px !important;
+}
+
+.fc-button-group .fc-button:last-child {
+  border-top-right-radius: 8px !important;
+  border-bottom-right-radius: 8px !important;
+}
+
+.fc-button-group .fc-button:not(:first-child) {
+  border-left-width: 0 !important;
+}
+
+/* Column headers (Mon, Tue…) */
+.fc-col-header-cell {
+  background-color: #f9fafb !important;
+  padding: 8px 4px !important;
+  border-color: #e5e7eb !important;
+}
+
+.fc-col-header-cell-cushion {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #6b7280 !important;
+  text-decoration: none !important;
+}
+
+/* Day numbers in month view */
+.fc-daygrid-day-number {
+  font-size: 13px !important;
+  color: #374151 !important;
+  text-decoration: none !important;
+  padding: 4px 6px !important;
+  line-height: 1 !important;
+  border-radius: 50% !important;
+  width: 26px !important;
+  height: 26px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Today highlight */
+.fc-day-today {
+  background-color: #eff6ff !important;
+}
+
+.fc-day-today .fc-daygrid-day-number {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.fc-day-today .fc-timegrid-now-indicator-line {
+  border-color: #2563eb !important;
+}
+
+/* Events */
+.fc-event {
+  border: none !important;
+  border-radius: 5px !important;
+  padding: 2px 6px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: opacity 0.15s !important;
+}
+
+.fc-event:hover {
+  opacity: 0.8 !important;
+}
+
+.fc-event-title {
+  color: #fff !important;
+}
+
+/* Grid borders */
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: #e5e7eb !important;
+}
+
+.fc-theme-standard .fc-scrollgrid {
+  border-color: #e5e7eb !important;
+  border-radius: 0 0 0.5rem 0.5rem !important;
+}
+
+/* Time grid rows */
+.fc-timegrid-slot {
+  height: 44px !important;
+}
+
+.fc-timegrid-slot-label-cushion {
+  font-size: 11px !important;
+  color: #9ca3af !important;
+  padding-right: 8px !important;
+}
+
+/* "X more" link */
+.fc-daygrid-more-link {
+  color: #2563eb !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Scrollbar in time views */
+.fc-scroller::-webkit-scrollbar {
+  width: 4px;
+}
+
+.fc-scroller::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 2px;
+}
