@@ -10,6 +10,7 @@ import ZakazkaDetail from './pages/ZakazkaDetail'
 import Klienti from './pages/Klienti'
 import Kalendar from './pages/Kalendar'
 import Nastaveni from './pages/Nastaveni'
+import FAB from './components/FAB'
 
 function AppRouter() {
   const { user, loading } = useAuth()
@@ -88,6 +89,8 @@ function AppRouter() {
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>
+
+      <FAB />
 
       {/* Mobilní spodní navigace */}
       <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex md:hidden z-50">

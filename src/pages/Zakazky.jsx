@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 function Zakazky() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [zakazky, setZakazky] = useState([])
   const [klienti, setKlienti] = useState([])
   const [loading, setLoading] = useState(true)
@@ -28,6 +29,13 @@ function Zakazky() {
     nactiKlienty()
   }, [])
 
+  useEffect(() => {
+    if (location.state?.openForm) {
+      setZobrazitFormular(true)
+      navigate(location.pathname, { replace: true, state: {} })
+    }
+  }, [location.state])
+
   async function nactiZakazky() {
     setLoading(true)
     const { data, error } = await supabase
@@ -43,9 +51,26 @@ function Zakazky() {
     if (data) setKlienti(data)
   }
 
+  async function generujCislo() {
+    const [{ count }, { data: nas }] = await Promise.all([
+      supabase.from('zakazky').select('*', { count: 'exact', head: true }),
+      supabase.from('nastaveni').select('format_cislovani, zkratka').maybeSingle(),
+    ])
+    const poradi = (count ?? 0) + 1
+    const format = nas?.format_cislovani ?? '001'
+    const zkratka = nas?.zkratka ?? ''
+    switch (format) {
+      case 'ZAK':
+        return `ZAK-${zkratka}-${String(poradi).padStart(3, '0')}`
+      case 'ROK':
+        return `${new Date().getFullYear()}${String(poradi).padStart(4, '0')}`
+      default:
+        return String(poradi).padStart(3, '0')
+    }
+  }
+
   async function pridejZakazku() {
-  const pocet = zakazky.length + 1
-  const cislo = String(pocet).padStart(3, '0')
+  const cislo = await generujCislo()
   const zaznam = {
     ...nova,
     cislo,

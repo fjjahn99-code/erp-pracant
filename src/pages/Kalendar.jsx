@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import FullCalendar from '@fullcalendar/react'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import timeGridPlugin from '@fullcalendar/timegrid'
@@ -11,6 +11,7 @@ const isMobile = () => window.innerWidth < 768
 
 function Kalendar() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [zakazky, setZakazky] = useState([])
   const [udalosti, setUdalosti] = useState([])
   const [zobrazitFormular, setZobrazitFormular] = useState(false)
@@ -36,6 +37,16 @@ function Kalendar() {
     nactiZakazky()
     nactiUdalosti()
   }, [])
+
+  useEffect(() => {
+    const openForm = location.state?.openForm
+    if (openForm) {
+      const typ = openForm === 'poznamka' ? 'poznamka' : 'zakazka'
+      setNova(prev => ({ ...prev, typ }))
+      setZobrazitFormular(true)
+      navigate(location.pathname, { replace: true, state: {} })
+    }
+  }, [location.state])
 
   async function nactiZakazky() {
     const { data } = await supabase.from('zakazky').select('id, cislo, nazev')

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
 const prazdnyKlient = {
@@ -89,6 +90,8 @@ function FormularKlienta({ data, onChange, onUlozit, onZrusit, nadpis }) {
 }
 
 function Klienti() {
+  const location = useLocation()
+  const navigate = useNavigate()
   const [klienti, setKlienti] = useState([])
   const [loading, setLoading] = useState(true)
   const [zobrazitFormular, setZobrazitFormular] = useState(false)
@@ -99,6 +102,14 @@ function Klienti() {
   useEffect(() => {
     nactiKlienty()
   }, [])
+
+  useEffect(() => {
+    if (location.state?.openForm) {
+      setZobrazitFormular(true)
+      setEditujiciId(null)
+      navigate(location.pathname, { replace: true, state: {} })
+    }
+  }, [location.state])
 
   async function nactiKlienty() {
     setLoading(true)
