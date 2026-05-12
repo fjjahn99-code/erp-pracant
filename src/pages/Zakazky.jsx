@@ -121,14 +121,14 @@ function Zakazky() {
       {zobrazitFormular && (
         <div className="bg-white rounded-xl shadow p-6 mb-6">
           <h2 className="text-lg font-semibold mb-4">Nová zakázka</h2>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <input placeholder="Název zakázky" value={nova.nazev}
               onChange={e => setNova({ ...nova, nazev: e.target.value })}
-              className="border rounded-lg p-2 col-span-2" />
+              className="border rounded-lg p-2 col-span-full" />
 
             <select value={nova.klient_id}
               onChange={e => setNova({ ...nova, klient_id: e.target.value })}
-              className="border rounded-lg p-2 col-span-2">
+              className="border rounded-lg p-2 col-span-full">
               <option value="">-- Vyber klienta --</option>
               {klienti.map(k => (
                 <option key={k.id} value={k.id}>
@@ -189,7 +189,7 @@ function Zakazky() {
 
             <textarea placeholder="Poznámky" value={nova.poznamky}
               onChange={e => setNova({ ...nova, poznamky: e.target.value })}
-              className="border rounded-lg p-2 col-span-2" rows={3} />
+              className="border rounded-lg p-2 col-span-full" rows={3} />
           </div>
 
           <div className="flex gap-3 mt-4">
